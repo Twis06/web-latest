@@ -204,13 +204,15 @@ export const sections: Section[] = [
           },
         },
       },
-      // Under double-blind review: no link and no paper title until it is public.
+      // ICLR 2027 paper, public as arXiv 2609.33101. Ben is the fourth of five authors.
       {
         when: ["2026"],
-        title: "Evolved Robot Manipulators, Sim-to-Real",
+        title: "Evolving Dexterous Robots from Scratch",
         tags: ["Hardware", "Sim-to-real", "Manipulation"],
         metric: { value: "8/10", label: "picks, unseen objects" },
+        org: "ICLR 2027",
         meta: "Sim-to-Real, Reinforcement Learning, 3D-Printed Hardware",
+        links: [{ label: "arXiv", href: "https://arxiv.org/abs/2609.33101" }],
         points: [
           "Built the real-world and sim-to-real side: designs evolved in simulation were printed, assembled and deployed zero-shot.",
           "On hardware: picked 24 unseen objects (8 of 10 attempts on average), hung from a bar under a 500 g load, and pulled a cube out of a pipe.",
