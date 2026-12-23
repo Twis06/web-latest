@@ -1,10 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import type { SetItem } from "@/content/cv";
-import { Hud } from "./figure";
-import { attachScrub } from "./scrub";
+import { Hud, PlayButton } from "./figure";
+import { useClip } from "./use-clip";
 import { OPEN_FIGURE } from "./viewer";
 
 /*
@@ -12,44 +12,16 @@ import { OPEN_FIGURE } from "./viewer";
   its clip, pressing keeps it, the clip scrubs under the pointer and opens large in the viewer.
 */
 
-type Props = { index: number; n: string; caption: string; ratio: number; items: SetItem[] };
+type Props = { index: number; ratio: number; items: SetItem[] };
 
-export function TaskSet({ index, n, caption, ratio, items }: Props) {
+export function TaskSet({ index, ratio, items }: Props) {
   const [picked, setPicked] = useState(0);
   const [preview, setPreview] = useState<number | null>(null);
   const video = useRef<HTMLVideoElement>(null);
   const stage = useRef<HTMLButtonElement>(null);
-  const visible = useRef(false);
   const item = items[preview ?? picked];
 
-  // Play only while on screen; reduced motion leaves the first frame showing.
-  useEffect(() => {
-    const el = video.current;
-    if (!el) return;
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const sync = () => {
-      if (visible.current && !still) {
-        el.muted = true;
-        el.play().catch(() => {});
-      } else {
-        el.pause();
-      }
-    };
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        visible.current = entry.intersectionRatio >= 0.25;
-        sync();
-      },
-      { threshold: [0, 0.25] },
-    );
-    observer.observe(el);
-    sync();
-    const detach = stage.current ? attachScrub(stage.current, () => video.current, sync) : () => {};
-    return () => {
-      detach();
-      observer.disconnect();
-    };
-  }, [item.src]);
+  const { paused, toggle } = useClip(video, stage, item.src);
 
   const open = () =>
     window.dispatchEvent(
@@ -59,15 +31,30 @@ export function TaskSet({ index, n, caption, ratio, items }: Props) {
     );
 
   return (
-    <figure className="figure flight">
-      <div className="flight__controls">
-        <div className="flight__group" role="group" aria-label="Test" onMouseLeave={() => setPreview(null)}>
-          <span className="readout">Test</span>
+    <figure className="figure">
+      <button
+        ref={stage}
+        type="button"
+        className="figure__media figure__media--live"
+        style={{ aspectRatio: ratio }}
+        onClick={open}
+        aria-label={`Open large: ${item.alt}`}
+      >
+        <Image src={item.poster} alt="" fill sizes="(min-width: 1000px) 58vw, 100vw" />
+        <video key={item.src} ref={video} src={item.src} poster={item.poster} muted loop playsInline preload="none" aria-hidden="true" data-live="" />
+        <Hud lines={item.hud} />
+        <span className="figure__scrub" aria-hidden="true">
+          <span data-scrub-bar="" />
+        </span>
+      </button>
+
+      <div className="figure__row">
+        <div className="picks" role="group" aria-label="Test" onMouseLeave={() => setPreview(null)}>
           {items.map((it, i) => (
             <button
               key={it.src}
               type="button"
-              className="flight__chip"
+              className="pick"
               aria-pressed={i === (preview ?? picked)}
               onMouseEnter={() => setPreview(i)}
               onFocus={() => setPreview(i)}
@@ -82,35 +69,12 @@ export function TaskSet({ index, n, caption, ratio, items }: Props) {
           ))}
         </div>
       </div>
-
-      <button
-        ref={stage}
-        type="button"
-        className="figure__media flight__stage"
-        style={{ aspectRatio: ratio }}
-        onClick={open}
-        aria-label={`Open figure ${n} large: ${item.alt}`}
-      >
-        <Image src={item.poster} alt="" fill sizes="(min-width: 768px) 760px, 100vw" />
-        <video key={item.src} ref={video} src={item.src} poster={item.poster} muted loop playsInline preload="auto" aria-hidden="true" data-live="" />
-        <span className="figure__tag readout" aria-hidden="true">
-          View · {item.label}
-        </span>
-        <Hud lines={item.hud} />
-        <span className="figure__scrub" aria-hidden="true">
-          <span data-scrub-bar="" />
-        </span>
-      </button>
-
-      <figcaption className="figure__cap">
-        <span className="readout">
-          Fig. <b>{n}</b>
-        </span>
-        <span>{caption}</span>
-        <span className="figure__ctl readout" aria-live="polite">
+      <div className="figure__row">
+        <figcaption className="figure__cap" aria-live="polite">
           {item.alt}
-        </span>
-      </figcaption>
+        </figcaption>
+        <PlayButton paused={paused} toggle={toggle} />
+      </div>
     </figure>
   );
 }

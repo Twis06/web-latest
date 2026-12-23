@@ -1,10 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import type { FlightRun } from "@/content/cv";
-import { Hud } from "./figure";
-import { attachScrub } from "./scrub";
+import { Hud, PlayButton } from "./figure";
+import { useClip } from "./use-clip";
 import { OPEN_FIGURE } from "./viewer";
 
 /*
@@ -15,7 +15,6 @@ import { OPEN_FIGURE } from "./viewer";
 
 type Props = {
   index: number;
-  n: string;
   caption: string;
   ratio: number;
   angles: number[];
@@ -23,48 +22,21 @@ type Props = {
   hud?: string[];
 };
 
+// Opens on the run the line-up shows: takeoff point 3, steepest tilt.
+const FIRST = 3;
 const POINTS = Array.from({ length: 10 }, (_, i) => i + 1);
 
-export function FlightTest({ index, n, caption, ratio, angles, runs, hud }: Props) {
+export function FlightTest({ index, caption, ratio, angles, runs, hud }: Props) {
   const [angle, setAngle] = useState(angles[angles.length - 1]);
-  const [picked, setPicked] = useState(() => runs.find((run) => run.angle === angles[angles.length - 1])?.id ?? 1);
+  const [picked, setPicked] = useState(FIRST);
   const [preview, setPreview] = useState<number | null>(null);
   const video = useRef<HTMLVideoElement>(null);
   const stage = useRef<HTMLButtonElement>(null);
-  const visible = useRef(false);
 
   const atAngle = runs.filter((run) => run.angle === angle);
   const run = atAngle.find((r) => r.id === (preview ?? picked)) ?? atAngle.find((r) => r.id === picked) ?? atAngle[0];
 
-  // Play only while the figure is on screen; reduced motion leaves the first frame showing.
-  useEffect(() => {
-    const el = video.current;
-    if (!el) return;
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const sync = () => {
-      if (visible.current && !still) {
-        el.muted = true;
-        el.play().catch(() => {});
-      } else {
-        el.pause();
-      }
-    };
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        visible.current = entry.intersectionRatio >= 0.25;
-        sync();
-      },
-      { threshold: [0, 0.25] },
-    );
-    observer.observe(el);
-    sync();
-    // Drag across the clip to fly the drone through the frame by hand.
-    const detach = stage.current ? attachScrub(stage.current, () => video.current, sync) : () => {};
-    return () => {
-      detach();
-      observer.disconnect();
-    };
-  }, [run.src]);
+  const { paused, toggle } = useClip(video, stage, run.src);
 
   const chooseAngle = (next: number) => {
     setAngle(next);
@@ -86,26 +58,42 @@ export function FlightTest({ index, n, caption, ratio, angles, runs, hud }: Prop
     );
 
   return (
-    <figure className="figure flight">
-      <div className="flight__controls">
-        <div className="flight__group" role="group" aria-label="Frame tilt">
-          <span className="readout">Frame tilt</span>
+    <figure className="figure">
+      <button
+        ref={stage}
+        type="button"
+        className="figure__media figure__media--live"
+        style={{ aspectRatio: ratio }}
+        onClick={open}
+        aria-label={`Open large: takeoff point ${run.id}, frame tilted ${run.angle}°`}
+      >
+        {/* The run's first frame sits under the clip, so a switch never flashes empty. */}
+        <Image src={run.poster} alt="" fill sizes="(min-width: 1000px) 58vw, 100vw" />
+        <video key={run.src} ref={video} src={run.src} poster={run.poster} muted loop playsInline preload="none" aria-hidden="true" data-live="" />
+        <Hud lines={[`Frame tilt ${run.angle}°`, `Takeoff point ${run.id}`, ...(hud ?? [])]} />
+        <span className="figure__scrub" aria-hidden="true">
+          <span data-scrub-bar="" />
+        </span>
+      </button>
+
+      <div className="figure__row">
+        <div className="picks" role="group" aria-label="Frame tilt">
+          <TiltGlyph angle={angle} />
           {angles.map((a) => (
-            <button key={a} type="button" className="flight__chip" aria-pressed={a === angle} onClick={() => chooseAngle(a)}>
+            <button key={a} type="button" className="pick" aria-pressed={a === angle} onClick={() => chooseAngle(a)}>
               {a}°
             </button>
           ))}
-          <TiltGlyph angle={angle} />
         </div>
-        <div className="flight__group flight__points" role="group" aria-label="Takeoff point" onMouseLeave={() => setPreview(null)}>
-          <span className="readout">Takeoff</span>
+        <div className="picks picks--points" role="group" aria-label="Takeoff point" onMouseLeave={() => setPreview(null)}>
+          <span className="picks__name">Takeoff</span>
           {POINTS.map((id) => {
             const recorded = atAngle.some((r) => r.id === id);
             return (
               <button
                 key={id}
                 type="button"
-                className="flight__point"
+                className="pick"
                 disabled={!recorded}
                 aria-pressed={recorded && id === run.id}
                 aria-label={recorded ? `Takeoff point ${id}` : `Takeoff point ${id}, not recorded at ${angle}°`}
@@ -123,53 +111,20 @@ export function FlightTest({ index, n, caption, ratio, angles, runs, hud }: Prop
           })}
         </div>
       </div>
-
-      <button
-        ref={stage}
-        type="button"
-        className="figure__media flight__stage"
-        style={{ aspectRatio: ratio }}
-        onClick={open}
-        aria-label={`Open figure ${n} large`}
-      >
-        {/* The run's first frame sits under the clip, so a switch never flashes empty. */}
-        <Image src={run.poster} alt="" fill sizes="(min-width: 768px) 760px, 100vw" />
-        <video key={run.src} ref={video} src={run.src} poster={run.poster} muted loop playsInline preload="auto" aria-hidden="true" data-live="" />
-        <span className="figure__tag readout" aria-hidden="true">
-          View · Run {String(run.id).padStart(2, "0")} · {run.angle}°
-        </span>
-        <Hud lines={[`Frame tilt ${run.angle}°`, `Takeoff point ${run.id}`, ...(hud ?? [])]} />
-        <span className="figure__scrub" aria-hidden="true">
-          <span data-scrub-bar="" />
-        </span>
-      </button>
-
-      <figcaption className="figure__cap">
-        <span className="readout">
-          Fig. <b>{n}</b>
-        </span>
-        <span>{caption}</span>
-        <span className="figure__ctl readout" aria-live="polite">
-          Run <b>{String(run.id).padStart(2, "0")}</b> · {run.angle}° · {atAngle.length} recorded
-        </span>
-      </figcaption>
+      <div className="figure__row">
+        <figcaption className="figure__cap">{caption}</figcaption>
+        <PlayButton paused={paused} toggle={toggle} />
+      </div>
     </figure>
   );
 }
 
 /** A side view of the frame at its tilt, with the flight line passing through it. */
 function TiltGlyph({ angle }: { angle: number }) {
-  const r = (angle * Math.PI) / 180;
-  const half = 13;
-  const cx = 34;
-  const cy = 16;
-  const dx = Math.cos(r) * half;
-  const dy = Math.sin(r) * half;
   return (
-    <svg className="flight__glyph" viewBox="0 0 64 30" aria-hidden="true">
-      <line x1="2" y1="28" x2="62" y2="28" className="flight__ground" />
-      <path d={`M4 26 Q 20 ${cy + 2} ${cx} ${cy} T 62 ${cy - 6}`} className="flight__path" />
-      <line x1={cx - dx} y1={cy + dy} x2={cx + dx} y2={cy - dy} className="flight__frame" />
+    <svg className="tilt" viewBox="0 0 44 28" aria-hidden="true">
+      <path d="M1 25 Q 12 15 22 14 T 43 8" className="tilt__path" />
+      <line x1="10" y1="14" x2="34" y2="14" className="tilt__frame" style={{ transform: `rotate(${-angle}deg)` }} />
     </svg>
   );
 }

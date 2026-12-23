@@ -1,12 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Martian_Mono, Mona_Sans } from "next/font/google";
+import { Mona_Sans } from "next/font/google";
 import "./globals.css";
-import { SiteHeader } from "./components/site-header";
 import { profile } from "@/content/cv";
 
-// Mona Sans with its width axis, so the name and openers can use the wide cut.
-const mona = Mona_Sans({ subsets: ["latin"], axes: ["wdth"], variable: "--font-mona", display: "swap" });
-const martian = Martian_Mono({ subsets: ["latin"], axes: ["wdth"], variable: "--font-martian", display: "swap" });
+const mona = Mona_Sans({ subsets: ["latin"], variable: "--font-mona", display: "swap" });
 
 export const metadata: Metadata = {
   title: profile.name,
@@ -16,8 +13,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f5f1e9" },
-    { media: "(prefers-color-scheme: dark)", color: "#13110e" },
+    { media: "(prefers-color-scheme: light)", color: "#e9e9e7" },
+    { media: "(prefers-color-scheme: dark)", color: "#161615" },
   ],
 };
 
@@ -30,15 +27,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${mona.variable} ${martian.variable}`} suppressHydrationWarning>
+    <html lang="en" className={mona.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <noscript>
+          {/* Without scripts every project is laid out, and the machines link to them. */}
+          <style>{".project{display:grid!important;margin-bottom:64px}"}</style>
+        </noscript>
       </head>
       <body>
         <a href="#main" className="skip">
           Skip to content
         </a>
-        <SiteHeader name={profile.short} photography={profile.photography} />
         <main id="main">{children}</main>
       </body>
     </html>

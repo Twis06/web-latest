@@ -25,7 +25,7 @@ The engineering sibling of Ben's photography archive, [mediaportfolio.vercel.app
 ## Operating Context
 
 - Ben's LaTeX resume (`Resume/cv.tex`) links to `twis.onl/cv`. That domain did not resolve on 2026-10-14; the live deployment is `web-latest-kohl.vercel.app`. `/cv` must keep working and lands on the home page.
-- The two sites link to each other in the top bar: "Photography" here, "Engineering" on the photo site.
+- The two sites link to each other at the top of the page: "Photography" here, "Engineering" on the photo site.
 - Deployed on Vercel from `Twis06/web-latest`.
 
 ## Capabilities and Constraints
@@ -37,13 +37,14 @@ The engineering sibling of Ben's photography archive, [mediaportfolio.vercel.app
 
 ## Brand Commitments
 
-- Bar name "Ben Li"; page title and `h1` "Peiyang (Ben) Li".
-- The line under the name stays "Student" (confirmed 2026-10-14).
+- Page title and `h1` "Peiyang (Ben) Li".
+- Under the name: his field, then "B.S. student in …". No slogan (Ben, 2026-12-22).
 - Visual world: a sibling of the photography site's Capture Volume system. It matches broadly but the details differ (confirmed 2026-10-14).
 - Cross-link labels: "Photography" on this site, "Engineering" on the photo site.
 
 ## Evidence on Hand
 
+- Clay models of five machines in `public/cv/machines/`, rendered in Blender; DESIGN.md says what each is based on.
 - Demo media in `public/cv/`: drone traversal loops, LEAP hand, ME 433 joystick, HaptE warehouse clip; YouTube videos for Xenobot and Zombies VS Plants.
 - Press for the Xenobot work: Reuters, BBC, Northwestern, WGN.
 - Paper links (Science Robotics, ICRA) for the drone project. Ben deployed those models; he is not credited as an author, and the site must not say he is.

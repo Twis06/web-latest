@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import { Arrow } from "./arrow";
 
 /**
- * One quiet line of links under the name. Email copies to the clipboard and says so in a readout;
+ * One quiet line of links under the name. Email copies to the clipboard and says so underneath;
  * where the clipboard is refused it falls back to the mail app.
  */
 export function Contact({ email, github, photography }: { email: string; github: string; photography: string }) {
@@ -26,7 +26,7 @@ export function Contact({ email, github, photography }: { email: string; github:
     <p className="contact">
       <button type="button" className="contact__link" onClick={copy} title={email} data-copied={copied ? "" : undefined}>
         Email
-        <span className="contact__note readout" aria-live="polite">
+        <span className="contact__note" aria-live="polite">
           {copied ? "Copied" : "Copy"}
         </span>
       </button>

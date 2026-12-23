@@ -6,7 +6,7 @@ import type { Media } from "@/content/cv";
 /** Fired by a figure to open itself here: its index on the page, or that plus the exact media to show. */
 export const OPEN_FIGURE = "open-figure";
 
-export type ViewerFigure = { n: string; title: string; caption: string; media: Media };
+export type ViewerFigure = { title: string; caption: string; media: Media };
 
 type OpenDetail = number | { index: number; media: Media; caption: string };
 
@@ -74,40 +74,27 @@ export function Viewer({ figures }: { figures: ViewerFigure[] }) {
 
   if (open === null) return null;
   const figure = { ...figures[open], ...(override ?? {}) };
-  const total = String(figures.length).padStart(2, "0");
 
   return (
     <div className="viewer" data-state={shown ? "open" : "closed"} role="dialog" aria-modal="true" aria-label={figure.caption}>
       <div className="viewer__stage" onClick={dismiss}>
-        <div className="viewer__media" onClick={(event) => event.stopPropagation()} key={figure.n}>
+        <div className="viewer__media" onClick={(event) => event.stopPropagation()} key={open}>
           <Stage media={figure.media} />
         </div>
       </div>
       <aside className="viewer__side">
-        <dl className="viewer__meta">
-          <div>
-            <dt className="readout">Figure</dt>
-            <dd className="readout">
-              <b>{figure.n}</b> / {total}
-            </dd>
-          </div>
-          <div>
-            <dt className="readout">Entry</dt>
-            <dd>{figure.title}</dd>
-          </div>
-          <div>
-            <dt className="readout">Shows</dt>
-            <dd>{figure.caption}</dd>
-          </div>
-        </dl>
+        <div className="viewer__meta">
+          <p>{figure.title}</p>
+          <p>{figure.caption}</p>
+        </div>
         <div className="viewer__controls">
-          <button type="button" className="readout" onClick={() => step(-1)}>
-            Prev
+          <button type="button" onClick={() => step(-1)}>
+            Previous
           </button>
-          <button type="button" className="readout" onClick={() => step(1)}>
+          <button type="button" onClick={() => step(1)}>
             Next
           </button>
-          <button ref={close} type="button" className="readout" onClick={dismiss}>
+          <button ref={close} type="button" onClick={dismiss}>
             Close
           </button>
         </div>
