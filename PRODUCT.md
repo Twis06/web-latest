@@ -44,7 +44,7 @@ The engineering sibling of Ben's photography archive, [mediaportfolio.vercel.app
 
 ## Evidence on Hand
 
-- Clay models of five machines in `public/cv/machines/`, rendered in Blender; DESIGN.md says what each is based on.
+- Moving line drawings of five machines in `public/cv/machines/`; DESIGN.md says what each motion is based on.
 - Demo media in `public/cv/`: drone traversal loops, LEAP hand, ME 433 joystick, HaptE warehouse clip; YouTube videos for Xenobot and Zombies VS Plants.
 - Press for the Xenobot work: Reuters, BBC, Northwestern, WGN.
 - Paper links (Science Robotics, ICRA) for the drone project. Ben deployed those models; he is not credited as an author, and the site must not say he is.

@@ -26,13 +26,10 @@ const viewerFigures: ViewerFigure[] = pictured.map((entry) => ({
   media: entry.figure!.media,
 }));
 
-/** The one fact under a machine: where the paper was accepted, else the measured result. */
-const note = ({ venue, metric }: Entry) => venue ?? (metric ? `${metric.value} ${metric.label}` : undefined);
-
 const span = (when?: Entry["when"]) => when?.join(" to ").replace("to Now", "to now");
 
-/** When a project was made and what with. */
-const dated = ({ when, meta }: Entry) => [span(when), meta].filter(Boolean).join(". ");
+/** When a project was made and what with. An employer's dates stand beside its name instead. */
+const dated = ({ org, when, meta }: Entry) => [org ? undefined : span(when), meta].filter(Boolean).join(". ");
 
 export default function Home() {
   const updated = new Intl.DateTimeFormat("en-US", { month: "long", year: "numeric" }).format(new Date());
@@ -51,13 +48,13 @@ export default function Home() {
         </div>
       </header>
 
-      <Lineup items={machines.map((entry) => ({ id: entry.id, title: entry.title, note: note(entry), machine: entry.machine! }))}>
+      <Lineup items={machines.map((entry) => ({ id: entry.id, title: entry.title, machine: entry.machine! }))}>
         {machines.map((entry) => (
           <Fragment key={entry.id}>
             <Media entry={entry} />
             <div className="project__text">
               <h2 className="project__title">{entry.title}</h2>
-              <EntryBody entry={entry} stack={dated(entry)} />
+              <EntryBody entry={entry} motion={entry.machine!.motion} />
             </div>
           </Fragment>
         ))}
@@ -67,25 +64,17 @@ export default function Home() {
         {lists.map((list) => (
           <section key={list.id} id={list.id} className="list">
             <h2 className="list__title">{list.title}</h2>
-            {list.entries.map((entry) =>
-              list.id === "education" ? (
-                <div key={entry.id} id={entry.id} className="item">
+            {list.entries.map((entry) => (
+              <details key={entry.id} id={entry.id} className="item">
+                <summary>
                   <Heading entry={entry} />
-                  <p className="item__sub">{entry.points.join(". ")}</p>
+                </summary>
+                <div className="item__body">
+                  <EntryBody entry={entry} />
+                  <Media entry={entry} />
                 </div>
-              ) : (
-                <details key={entry.id} id={entry.id} className="item">
-                  <summary>
-                    <Heading entry={entry} />
-                    <span className="item__sub">{entry.org ? entry.meta : dated(entry)}</span>
-                  </summary>
-                  <div className="item__body">
-                    <EntryBody entry={entry} />
-                    <Media entry={entry} />
-                  </div>
-                </details>
-              ),
-            )}
+              </details>
+            ))}
           </section>
         ))}
       </div>
@@ -106,13 +95,13 @@ function Heading({ entry }: { entry: Entry }) {
   return (
     <>
       <span className="item__title">{entry.title}</span>
-      {place ? <span className="item__sub item__sub--place">{[place, span(entry.when)].filter(Boolean).join(", ")}</span> : null}
+      {place ? <span className="item__sub">{[place, span(entry.when)].filter(Boolean).join(", ")}</span> : null}
     </>
   );
 }
 
-/** What an entry says once opened: byline, date and stack, what was done, links, press. */
-function EntryBody({ entry, stack }: { entry: Entry; stack?: string }) {
+/** What an entry says once opened: byline, what was done, links and press, then date, stack and the drawing's source. */
+function EntryBody({ entry, motion }: { entry: Entry; motion?: string }) {
   const { org, authors, venue, links = [], press, points } = entry;
   const out = typeof org === "object" ? [org, ...links] : links;
 
@@ -129,7 +118,6 @@ function EntryBody({ entry, stack }: { entry: Entry; stack?: string }) {
           . {venue}
         </p>
       ) : null}
-      {stack ? <p className="stack">{stack}</p> : null}
       <ul className="points">
         {points.map((point, i) => (
           <li key={i}>{point}</li>
@@ -137,6 +125,10 @@ function EntryBody({ entry, stack }: { entry: Entry; stack?: string }) {
       </ul>
       {out.length ? <Links links={out} /> : null}
       {press ? <Links label="Press" links={press} /> : null}
+      <div className="stack">
+        <p>{dated(entry)}</p>
+        {motion ? <p>{motion}</p> : null}
+      </div>
     </>
   );
 }

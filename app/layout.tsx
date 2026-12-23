@@ -31,8 +31,8 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <noscript>
-          {/* Without scripts every project is laid out, and the machines link to them. */}
-          <style>{".project{display:grid!important;margin-bottom:64px}"}</style>
+          {/* Without scripts every project is laid out and the machines, as stills, link to them. */}
+          <style>{".project{display:grid!important;margin-bottom:64px}.panels{margin-top:40px}.stage__ctl{display:none}"}</style>
         </noscript>
       </head>
       <body>

@@ -36,17 +36,16 @@ export type Figure = {
 };
 
 /**
- * A project's machine as a clay model in the line-up, with the part it handles or drives in red.
- * All are rendered by one Blender studio at one size; see DESIGN.md. Entries without one are listed
+ * A project's machine in the line-up: a moving line drawing with the one thing it handles or meets in
+ * red. Its still and its motion go by the entry's id; see DESIGN.md. Entries without one are listed
  * below the line-up.
  */
 export type Machine = {
-  /** Its name under the model: short enough for one line. */
+  /** Its name under the drawing: short enough for one line. */
   name: string;
-  src: string;
-  /** Twenty-one frames of the model turning, on one sheet. */
-  turn: string;
   alt: string;
+  /** Where the drawing's motion comes from, said plainly in the open project. */
+  motion: string;
 };
 
 export type Entry = {
@@ -62,8 +61,6 @@ export type Entry = {
   venue?: string;
   /** Place, or the stack for a project. */
   meta?: string;
-  /** The one number the row leads with, taken from the entry's own text. */
-  metric?: { value: string; label: string };
   links?: Link[];
   press?: Link[];
   points: ReactNode[];
@@ -102,11 +99,9 @@ export const sections: Section[] = [
         title: "Evolving Dexterous Robots from Scratch",
         machine: {
           name: "Evolved Hands",
-          src: "/cv/machines/clay-evolved-hands.webp",
-          turn: "/cv/machines/clay-evolved-hands-turntable.webp",
-          alt: "Clay model of an evolved robot hand: four rounded fingers closed around a red cube",
+          alt: "Line drawing of a four-fingered robot hand closed around a red cube",
+          motion: "Drawn above: four hands from the paper’s design space, each closing on the same cube.",
         },
-        metric: { value: "8/10", label: "picks, unseen objects" },
         authors: ["Zihan Guo", "Shuzhe Zhang", "Muhan Li", "Peiyang Li", "Sam Kriegman"],
         venue: "ICLR 2027",
         meta: "Sim-to-Real, Reinforcement Learning, 3D-Printed Hardware",
@@ -165,14 +160,12 @@ export const sections: Section[] = [
       {
         id: "wheel-leg",
         when: ["Jul 2026", "Now"],
-        title: "Wheel-Legged Modular Robot",
+        title: "Modular Wheel-Legged Robot",
         machine: {
-          name: "Wheel-Legged Robot",
-          src: "/cv/machines/clay-wheel-leg.webp",
-          turn: "/cv/machines/clay-wheel-leg-turntable.webp",
-          alt: "Clay model of the wheel-legged robot standing on two red wheels",
+          name: "Modular Wheel-Leg",
+          alt: "Line drawing of the modular wheel-legged robot driving over red steps, one leg folded and the other stretched",
+          motion: "Drawn above: my trained terrain policy over swells, 72 mm stairs and rough blocks, recorded in MuJoCo, with a leg stride and body levelling added on top.",
         },
-        metric: { value: "2.26M", label: "sim steps/s" },
         meta: "MuJoCo / mjlab, Isaac Lab, RSL-RL PPO, ESP32, Sim-to-Real",
         points: [
           "Building an 8-module wheel-legged robot for the lab’s modular robot platform: 3-DoF legs on driven wheels, each module an MG4010 motor with its own ESP32 and IMU.",
@@ -198,11 +191,9 @@ export const sections: Section[] = [
         title: "End-to-End High-Speed Drone Navigation System",
         machine: {
           name: "High-Speed Drone",
-          src: "/cv/machines/clay-drone-gate.webp",
-          turn: "/cv/machines/clay-drone-gate-turntable.webp",
-          alt: "Clay model of a drone passing through a tilted red gate",
+          alt: "Line drawing of a drone on its side in a tilted red gate",
+          motion: "Drawn above: a computed flight path through gates tilted 80°.",
         },
-        metric: { value: "95%", label: "success at 4–6 m/s" },
         meta: "Computer Vision, Reinforcement Learning, TensorRT, Sim-to-Real",
         links: [
           { label: "Demo", href: "https://framevisualize.vercel.app/" },
@@ -230,11 +221,9 @@ export const sections: Section[] = [
         title: "Dexterous Hand Object Reorientation",
         machine: {
           name: "Dexterous Hand",
-          src: "/cv/machines/clay-dexterous-hand.webp",
-          turn: "/cv/machines/clay-dexterous-hand-turntable.webp",
-          alt: "Clay model of a 16-DoF robot hand holding a red cube on its palm",
+          alt: "Line drawing of a 16-DoF robot hand turning a red cube on its palm",
+          motion: "Drawn above: a cube-turning policy on the same hand, recorded in MuJoCo.",
         },
-        metric: { value: "16 DoF", label: "sim-to-real" },
         meta: "Isaac Lab, PyBullet, Dexterous Manipulation, Sim-to-Real",
         points: [
           "Assembled and calibrated a 16-DoF dexterous hand platform; built a PyBullet digital twin for joint-level control tests, policy debugging, and hardware-safe command validation.",
@@ -258,11 +247,9 @@ export const sections: Section[] = [
         title: "ME 433 Haptic Feedback Joystick",
         machine: {
           name: "Haptic Joystick",
-          src: "/cv/machines/clay-joystick.webp",
-          turn: "/cv/machines/clay-joystick-turntable.webp",
-          alt: "Clay model of the two-axis force-feedback joystick with a red grip",
+          alt: "Line drawing of the two-axis force-feedback joystick with a red grip",
+          motion: "Drawn above: a simulated hand pushing the stick through virtual detents.",
         },
-        metric: { value: "500 Hz", label: "control loop" },
         meta: "Embedded Control, Haptics, STM32, Raspberry Pi Pico 2 W",
         links: [{ label: "GitHub", href: "https://github.com/Twis06/ME433HW" }],
         points: [
@@ -296,7 +283,6 @@ export const sections: Section[] = [
         id: "zombies-vs-plants",
         when: ["2026"],
         title: "Zombies VS Plants",
-        metric: { value: "24 h", label: "hackathon build" },
         meta: "JavaScript, HTML/CSS, Python, Computer Vision, AI Agents",
         links: [
           { label: "GitHub", href: "https://github.com/Twis06/wildhack_pvz" },
@@ -322,7 +308,6 @@ export const sections: Section[] = [
         id: "beatbox",
         when: ["2026"],
         title: "Beatbox-to-Drum Generation",
-        metric: { value: "9", label: "drum classes" },
         meta: "Python, PyTorch, torchaudio, Flow Matching, MIDI, Human Feedback",
         links: [{ label: "Demo website", href: "https://bbox-translator-demo.vercel.app/" }],
         points: [
@@ -340,7 +325,6 @@ export const sections: Section[] = [
         id: "xenobot-lab",
         when: ["Oct 2025", "Now"],
         title: "Undergraduate Research Assistant",
-        metric: { value: "30 Hz", label: "cm-level UWB" },
         org: { label: "Xenobot Lab", href: "https://www.xenobot.group/" },
         meta: "Modular robots, PPO locomotion, UWB localization",
         points: [
@@ -384,7 +368,6 @@ export const sections: Section[] = [
         id: "hapte",
         when: ["Sep 2025", "Jan 2026"],
         title: "Robotics Engineer",
-        metric: { value: "<20 ms", label: "per frame" },
         org: { label: "HaptE", href: "https://www.hapte.org/" },
         meta: "Nvidia Jetson, TensorFlow, YOLO, AWS IoT Core",
         points: [
@@ -409,7 +392,6 @@ export const sections: Section[] = [
         id: "differential-robotics",
         when: ["May 2025", "Aug 2025"],
         title: "Research Intern (Algorithm)",
-        metric: { value: "3×", label: "faster convergence" },
         org: "Differential Robotics",
         meta: "IsaacLab, PPO, Drone Navigation",
         points: [
@@ -428,8 +410,7 @@ export const sections: Section[] = [
       {
         id: "northwestern",
         title: "B.S. Computer Science & Mechanical Engineering",
-        metric: { value: "4.0", label: "GPA" },
-        org: "Northwestern University",
+        org: "Northwestern University, GPA 4.0",
         meta: "Evanston, IL",
         points: ["GPA 4.0 / 4.0", "Freshman Dean’s List, High Honors"],
       },
@@ -437,7 +418,6 @@ export const sections: Section[] = [
         id: "pinghe",
         when: ["2025"],
         title: "IB Diploma Programme",
-        metric: { value: "Top 5%", label: "of class" },
         org: "Shanghai Pinghe School",
         points: ["Principal’s List, top 5% of class"],
       },
