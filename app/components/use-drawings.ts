@@ -3,8 +3,8 @@
 import { useEffect, useRef, type RefObject } from "react";
 import { createLines, type Drawing, type Inks, type Placed } from "./lines";
 
-/** The five machines and their motion, gzipped; made by the studio described in DESIGN.md. */
-const FILE = "/cv/machines/line-drawings-2.bin";
+/** The six machines and their motion, gzipped; made by the studio described in DESIGN.md. */
+const FILE = "/cv/machines/line-drawings-3.bin";
 /** The column width the machines are framed for. */
 const COLUMN = 236;
 /** Room under the ground line for what passes below it, in the same pixels. */

@@ -6,7 +6,7 @@ import { useReducedMotion } from "./use-clip";
 import { useDrawings } from "./use-drawings";
 
 /*
-  Five of the machines, drawn in line and moving on one ground line. Pressing one opens its project
+  Six of the machines, drawn in line and moving on one ground line. Pressing one opens its project
   underneath, and pressing it again closes it. They are plain links to those projects, and each has
   a still, so the page works without scripts too.
 */

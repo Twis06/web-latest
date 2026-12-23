@@ -185,6 +185,30 @@ export const sections: Section[] = [
           },
         },
       },
+      // From the yam-bottle-flip project (rl-research): simulation only, ongoing.
+      {
+        id: "bottle-flip",
+        when: ["Dec 2026", "Now"],
+        title: "Bottle Flipping with a Robot Arm",
+        machine: {
+          name: "Bottle Flip",
+          alt: "Line drawing of a six-axis robot arm that has just thrown a red water bottle, upside down in the air above a long table",
+          motion: "Drawn above: one simulated throw, slowed down.",
+        },
+        meta: "MuJoCo, PyTorch, PPO, I2RT YAM Arm",
+        points: ["Training a policy in simulation to shake a water bottle, feel how full it is, then flip it so it lands standing."],
+        figure: {
+          caption: "Simulation, throws slowed down",
+          hud: ["Simulation"],
+          media: {
+            kind: "clip",
+            ratio: 16 / 9,
+            src: "/cv/bottle-flip.mp4",
+            poster: "/cv/bottle-flip.jpg",
+            alt: "Simulated robot arm shaking a water bottle, then flipping it onto a target where it lands standing, three times with different amounts of water",
+          },
+        },
+      },
       {
         id: "drone",
         when: ["2025"],

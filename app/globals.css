@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /*
-  Five machines drawn in line, moving on one ground line, and quiet type in a single face: two tones,
+  Six machines drawn in line, moving on one ground line, and quiet type in a single face: two tones,
   two sizes, no rules or boxes. One red, for the thing each machine handles and for the open project.
 */
 :root {
@@ -253,8 +253,8 @@ html[data-theme="dark"] .theme-toggle svg {
   display: grid;
   padding: 0 var(--gutter);
   overflow-x: clip;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: clamp(20px, 3.4vw, 60px);
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(20px, 2.5vw, 48px);
 }
 
 .stage__canvas {
@@ -917,7 +917,7 @@ summary .item__title::after {
 /* Too narrow to stand abreast: the line-up slides sideways. */
 @media (max-width: 699px) {
   .stage__row {
-    grid-template-columns: repeat(5, 186px);
+    grid-template-columns: repeat(6, 186px);
     gap: 24px;
     width: max-content;
   }

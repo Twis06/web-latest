@@ -1,6 +1,6 @@
 ---
 name: Ben Li
-description: A robotics CV led by five moving line drawings of the machines he built, the sibling of the Capture Volume photography archive.
+description: A robotics CV led by six moving line drawings of the machines he built, the sibling of the Capture Volume photography archive.
 colors:
   ground: "#e9e9e7"
   deep: "#dcdcd8"
@@ -50,15 +50,15 @@ spacing:
 
 ## Overview
 
-**Creative North Star: "Five Machines at Work"**
+**Creative North Star: "Six Machines at Work"**
 
-The first thing on the page is what Ben has built, working: five machines drawn in one line weight, standing on one ground line, each doing its job in a loop. One thing in each is red: what the machine handles or meets. Only a short name sits underneath. Pressing a machine opens its project below, with the real footage; pressing it again closes it. Nothing is open at first, so no project stands out over the others. Experience, smaller projects and education follow as three short lists. Closed, the whole page is about one laptop screen.
+The first thing on the page is what Ben has built, working: six machines drawn in one line weight, standing on one ground line, each doing its job in a loop. One thing in each is red: what the machine handles or meets. Only a short name sits underneath. Pressing a machine opens its project below, with the real footage; pressing it again closes it. Nothing is open at first, so no project stands out over the others. Experience, smaller projects and education follow as three short lists. Closed, the whole page is about one laptop screen.
 
 Ben's direction (2026-12-22): show what he does at a glance, without much scrolling; look careful and premium; stay technical. He rejected a slogan with a big hero ("too awkward"), a hairline data table ("not good-looking"), a line-up of photo cut-outs ("a little messy") and five clay models ("a bit odd"; kept on the `clay-lineup` branch). He asked for simple animation that shows the machines moving, the way robotics companies show a policy running. On 2026-12-23 he liked the result and asked for no small text under the machines' names and for no single project lying open on its own.
 
 **Key characteristics**
 - The drawings are simplified; the footage below them is the evidence. Neither replaces the other.
-- Sameness is the point: one line weight, one flat fill, one ground line, five equal columns. The motion is what differs.
+- Sameness is the point: one line weight, one flat fill, one ground line, six equal columns. The motion is what differs.
 - One typeface, two tones, one red. No rules, boxes, labels in capitals or monospace.
 
 ## Colors
@@ -71,16 +71,16 @@ Mona Sans at normal width. The name, his field and his degree are one paragraph 
 
 ## Layout
 
-- Five equal columns. The lower edge of each column's drawing is the ground line. Drawings may reach a little past their column, never into the next machine.
+- Six equal columns. The lower edge of each column's drawing is the ground line. Drawings may reach a little past their column, never into the next machine.
 - The open project is footage (58) and text (42). Below the line-up, three equal columns.
-- From 700 to 999px the five stay abreast with smaller labels. Under 700px they slide sideways, and the edge of the next one shows there is more.
+- From 700 to 999px the six stay abreast with smaller labels. Under 700px they slide sideways, and the edge of the next one shows there is more.
 
 ## Components
 
 ### Drawing
 `machine` on an entry in `content/cv.tsx`: a short name, a description, and one line saying where the motion comes from, shown at the end of the open project. Entries without one go in "More projects".
 
-- `public/cv/machines/line-drawings-2.bin`: all five machines and their motion, 387 KB gzipped. Rename it when it changes.
+- `public/cv/machines/line-drawings-3.bin`: all six machines and their motion, 455 KB gzipped. Rename it when it changes.
 - `line-<id>-day.webp`, `line-<id>-night.webp`: the first frame, 712 x 880 for a box of 356 x 440 around a column of 236 x 350.
 - `app/components/lines.ts` draws them on one WebGL 2 canvas: a line of 1.3px wherever a part, a step in depth or a crease begins, over a flat fill. `use-drawings.ts` places them on their columns and runs the time.
 
@@ -88,6 +88,7 @@ What moves, and why it moves that way:
 
 - **Evolved hands:** four hands from the paper's own design space, with three, four, five and two fingers, closing on the same cube. The motion is computed, and they are not the evolved results.
 - **Modular wheel-leg:** Ben's trained terrain policy (`command_router_v6_terrain500`) in MuJoCo, crossing one-sided swells of 50 mm, stairs up to 72 mm, and random blocks up to 24 mm, closed into a loop. A stride that scissors the legs and a levelling term are added on top of the policy's joint targets, within the motors' 2.5 N·m. The ground is a belt of slats: `belt` in the file's header gives its length and the piece on show, and the renderer cuts the slats to that piece.
+- **Bottle flip:** a trained policy (`rated-318` in the yam-bottle-flip project) shaking and throwing a bottle with 110 mL of water, recorded in MuJoCo with the motors held to their continuous torque rating. In that model the grip and release are ideal and the water is two moving masses. Swing and flight play at 0.45 of real speed; the arm’s return and the next bottle are added.
 - **Drone:** a computed flight path through gates tilted 80 degrees. The attitude follows from the thrust the path needs. Played slower than real time.
 - **Dexterous hand:** a reorientation policy turning a cube, recorded in MuJoCo.
 - **Joystick:** a small physics simulation of a hand pushing the stick through virtual detents.
@@ -95,7 +96,7 @@ What moves, and why it moves that way:
 The stills are there first and stay wherever the drawings can't move: without scripts, without a GPU, or when a computer can't keep up. The machines turn together by up to 10 degrees as a mouse crosses them. They stop off screen.
 
 ### Open project
-Plain links to `#id`, so every project has an address and the page works without scripts, where all five are laid out. Choosing a machine scrolls only as far as needed and keeps the names on screen. From the keyboard, focus moves to the project.
+Plain links to `#id`, so every project has an address and the page works without scripts, where all six are laid out. Choosing a machine scrolls only as far as needed and keeps the names on screen. From the keyboard, focus moves to the project.
 
 ### Figures
 Clips play while a quarter of them is on screen, scrub under the pointer, open large when pressed, and always have Play / Pause. YouTube loads only on click. Runs are picked from a row of words: the chosen one is ink and underlined.
