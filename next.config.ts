@@ -12,7 +12,11 @@ const nextConfig: NextConfig = {
   },
   // The CV is the home page now; the resume PDF still links to /cv.
   async redirects() {
-    return [{ source: '/cv', destination: '/', permanent: true }];
+    return [
+      { source: '/cv', destination: '/', permanent: true },
+      { source: '/media', destination: 'https://media.bbbenl.blog/', permanent: false },
+      { source: '/media/:path*', destination: 'https://media.bbbenl.blog/:path*', permanent: false },
+    ];
   },
 };
 

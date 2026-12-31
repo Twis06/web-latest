@@ -20,7 +20,7 @@ Ben Li's engineering site. The CV is the home page: education, experience and pr
 
 ## Positioning
 
-The engineering sibling of Ben's photography archive, [mediaportfolio.vercel.app](https://mediaportfolio.vercel.app) (repo `../mediaportfolio`). The two sites share one visual world so moving between them never jars, but the details differ so neither reads as a copy of the other (Ben, 2026-10-14).
+The engineering sibling of Ben's photography archive, [media.bbbenl.blog](https://media.bbbenl.blog) (repo `../mediaportfolio`). The two sites share one visual world so moving between them never jars, but the details differ so neither reads as a copy of the other (Ben, 2026-10-14).
 
 ## Operating Context
 

@@ -78,7 +78,7 @@ export const profile = {
   line: "B.S. student in Computer Science & Mechanical Engineering, Northwestern University",
   email: "benli2029@u.northwestern.edu",
   github: "https://github.com/Twis06",
-  photography: "https://mediaportfolio.vercel.app/",
+  photography: "https://media.bbbenl.blog/",
 };
 
 const a = (href: string, label: ReactNode) => (
