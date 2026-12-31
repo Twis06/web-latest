@@ -35,7 +35,7 @@ export function Contact({ email, github, photography }: { email: string; github:
         <Arrow />
       </a>
       <a className="contact__link" href={photography}>
-        Photography
+        Media
         <Arrow />
       </a>
     </p>
